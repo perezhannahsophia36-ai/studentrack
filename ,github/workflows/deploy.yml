@@ -1,4 +1,4 @@
-name: Deploy furnitrack
+name: Deploy student-portal to InfinityFree
 
 on:
   push:
