@@ -89,6 +89,7 @@ $students = [
 	</main>
 	<footer class="landing-footer"><span>© <?= date('Y') ?> Studentrack</span><span>Supporting better school days.</span></footer>
 </div>
+
 <div class="layout">
 	<aside class="sidebar">
 		<a class="brand" href="#overview"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h7M9 11h7"/></svg></span><span class="brand-name">studentrack</span></a>
