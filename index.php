@@ -129,114 +129,66 @@ $students = [
 		@media(max-width:760px){.sidebar{width:66px;padding:22px 9px}.brand{padding:0 6px 30px}.brand-name,.label,.nav a span,.nav .count,.help,.user-copy{display:none}.nav a{justify-content:center;padding:0}.user{justify-content:center;padding:14px 0 0}.grid{grid-template-columns:1fr}.main{padding:20px 16px}.topbar{margin-bottom:24px}.search{width:170px}}
 		@media(max-width:500px){.main{padding:16px 12px}.topbar{align-items:flex-start}.crumb{padding-top:12px}.search{width:39px;padding:0;justify-content:center}.search input{display:none}.actions{gap:7px}.welcome{align-items:flex-start;flex-direction:column;gap:13px}.welcome h1{font-size:23px}.stats{gap:9px}.stat{padding:12px}.stat-top{font-size:10px}.value{font-size:22px}.panel{padding:14px}.attendance{gap:12px}.donut{width:120px;height:120px}.donut:before{inset:12px}.chart{height:165px}th:nth-child(2),td:nth-child(2){display:none}.student{gap:6px}}
 
-		/* ============ PUBLIC LANDING PAGE (elegant redesign) ============ */
+		/* ============ SIMPLE LANDING PAGE (with school background) ============ */
 		body{background:#fff}
 		body>.layout{display:none}
 
 		.landing{
 			--navy:#0f1a2e;
 			--blue:#4f63e8;
-			--blue-2:#7b6cf6;
-			--soft:#f5f7fd;
-			--ink:#1a2437;
-			--muted:#6b7590;
-			color:var(--ink);
+			color:#1a2437;
 			font-family:'DM Sans',sans-serif;
-			overflow:hidden;
 		}
 		.landing *{box-sizing:border-box}
 		.landing a{text-decoration:none;color:inherit}
 
-		/* Header */
-		.landing-header{
-			position:sticky;top:0;z-index:50;
-			height:78px;
-			backdrop-filter:blur(14px);
-			-webkit-backdrop-filter:blur(14px);
-			background:rgba(255,255,255,.82);
-			border-bottom:1px solid rgba(20,30,60,.06);
-		}
-		.landing-header-inner{
-			max-width:1180px;margin:auto;height:100%;
-			padding:0 28px;display:flex;align-items:center;justify-content:space-between;
-		}
-		.landing-brand{
-			display:flex;align-items:center;gap:11px;
-			font:800 21px Manrope,sans-serif;letter-spacing:-.7px;color:var(--navy);
-		}
-		.landing-brand-mark{
-			width:38px;height:38px;border-radius:12px;
-			background:linear-gradient(135deg,#4f63e8,#8b6cf6);
-			color:#fff;display:grid;place-items:center;
-			font:800 19px Manrope,sans-serif;
-			box-shadow:0 8px 18px rgba(79,99,232,.35);
-		}
-		.landing-nav{display:flex;align-items:center;gap:34px;color:#5b6580;font-size:13px;font-weight:600}
-		.landing-nav a{transition:color .2s ease}
-		.landing-nav a:hover{color:var(--blue)}
-		.login-link{
-			border:1px solid #dfe4f0;border-radius:10px;
-			padding:10px 20px;color:#1a2437;
-			transition:all .2s ease;
-		}
-		.login-link:hover{
-			border-color:var(--blue);color:var(--blue)!important;
-			background:rgba(79,99,232,.06);transform:translateY(-1px);
-		}
-
-		/* Hero */
 		.landing-hero{
 			position:relative;
-			min-height:calc(100vh - 78px);
+			min-height:100vh;
 			display:flex;flex-direction:column;align-items:center;justify-content:center;
 			text-align:center;
-			padding:80px max(24px, calc((100% - 1180px)/2 + 24px)) 100px;
+			padding:40px 24px;
 			overflow:hidden;
-			background:
-				radial-gradient(1200px 600px at 20% -10%, rgba(123,108,246,.14), transparent 60%),
-				radial-gradient(900px 500px at 90% 10%, rgba(79,99,232,.12), transparent 60%),
-				radial-gradient(800px 500px at 50% 110%, rgba(64,196,160,.10), transparent 60%),
-				linear-gradient(180deg,#ffffff 0%, #f7f9ff 100%);
+			/* School image background */
+			background-image:url('image/Screenshot 2026-12-09 002315.png');
+			background-size:cover;
+			background-position:center;
+			background-repeat:no-repeat;
+			background-attachment:fixed;
 		}
+		/* Semi-transparent white overlay so text stays readable over the image */
 		.landing-hero::before{
 			content:'';position:absolute;inset:0;
+			background:linear-gradient(180deg,
+				rgba(255,255,255,.86) 0%,
+				rgba(255,255,255,.72) 45%,
+				rgba(255,255,255,.55) 100%);
+			pointer-events:none;
+		}
+		/* Subtle grid pattern on top of overlay */
+		.landing-hero::after{
+			content:'';position:absolute;inset:0;
 			background-image:
-				linear-gradient(rgba(20,30,60,.035) 1px, transparent 1px),
-				linear-gradient(90deg, rgba(20,30,60,.035) 1px, transparent 1px);
+				linear-gradient(rgba(20,30,60,.04) 1px, transparent 1px),
+				linear-gradient(90deg, rgba(20,30,60,.04) 1px, transparent 1px);
 			background-size:56px 56px;
 			mask-image:radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 80%);
 			-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 80%);
 			pointer-events:none;
 		}
-		.landing-hero::after{
-			content:'';position:absolute;
-			width:640px;height:640px;border-radius:50%;
-			top:-220px;right:-160px;
-			background:radial-gradient(circle, rgba(123,108,246,.18), transparent 70%);
-			filter:blur(20px);pointer-events:none;
-		}
 
-		.hero-copy{position:relative;z-index:2;max-width:760px;display:flex;flex-direction:column;align-items:center}
-
-		.hero-eyebrow{
-			display:inline-flex;align-items:center;gap:8px;
-			padding:7px 14px;border-radius:999px;
-			background:rgba(255,255,255,.9);
-			border:1px solid rgba(79,99,232,.2);
-			color:var(--blue);font-size:11px;font-weight:700;
-			letter-spacing:.4px;text-transform:uppercase;
-			box-shadow:0 6px 18px rgba(79,99,232,.1);
-		}
-		.hero-eyebrow .dot{
-			width:6px;height:6px;border-radius:50%;
-			background:#36c98a;box-shadow:0 0 0 4px rgba(54,201,138,.18);
+		.hero-copy{
+			position:relative;z-index:2;
+			max-width:760px;
+			display:flex;flex-direction:column;align-items:center;
 		}
 
 		.hero-copy h1{
 			font:800 clamp(42px,6vw,72px)/1.04 Manrope,sans-serif;
 			letter-spacing:-2.6px;
 			color:var(--navy);
-			margin:22px 0 20px;
+			margin:0 0 40px;
+			text-shadow:0 2px 20px rgba(255,255,255,.6);
 		}
 		.hero-copy h1 .accent{
 			background:linear-gradient(120deg,#4f63e8 0%, #8b6cf6 50%, #40c4a0 100%);
@@ -244,159 +196,21 @@ $students = [
 			color:transparent;
 		}
 
-		.hero-copy>p{
-			font-size:16px;line-height:1.75;color:var(--muted);
-			max-width:520px;margin:0;
-		}
-
-		.hero-actions{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:34px;flex-wrap:wrap}
 		.hero-button{
 			display:inline-flex;align-items:center;justify-content:center;gap:10px;
 			background:linear-gradient(135deg,#4f63e8 0%, #7b6cf6 100%);
-			color:#fff;padding:15px 26px;border-radius:12px;
-			font-size:14px;font-weight:700;
+			color:#fff;padding:16px 34px;border-radius:12px;
+			font-size:15px;font-weight:700;
 			box-shadow:0 12px 28px rgba(79,99,232,.32), inset 0 1px 0 rgba(255,255,255,.25);
 			transition:transform .2s ease, box-shadow .2s ease;
 		}
 		.hero-button:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(79,99,232,.4)}
 		.hero-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
 
-		.hero-secondary{
-			display:inline-flex;align-items:center;gap:8px;
-			color:var(--navy);font-size:13px;font-weight:700;
-			padding:14px 22px;border-radius:12px;
-			border:1px solid #e2e6f2;background:#fff;
-			transition:all .2s ease;
-		}
-		.hero-secondary:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
-
-		/* Trust strip */
-		.hero-trust{
-			display:flex;align-items:center;justify-content:center;gap:32px;
-			margin-top:56px;flex-wrap:wrap;position:relative;z-index:2;
-		}
-		.hero-trust .t-item{
-			display:flex;align-items:center;gap:10px;
-			font-size:12px;color:var(--muted);
-		}
-		.hero-trust .t-item b{
-			font:800 20px Manrope,sans-serif;color:var(--navy);letter-spacing:-.5px;
-		}
-		.hero-trust .t-divider{width:1px;height:26px;background:rgba(20,30,60,.1)}
-
-		/* Floating preview cards */
-		.hero-visual{
-			position:relative;z-index:2;
-			margin-top:64px;
-			width:100%;max-width:980px;
-			display:grid;grid-template-columns:1.2fr .8fr;gap:18px;
-		}
-		.glass{
-			background:rgba(255,255,255,.75);
-			backdrop-filter:blur(18px);
-			-webkit-backdrop-filter:blur(18px);
-			border:1px solid rgba(255,255,255,.9);
-			border-radius:18px;
-			box-shadow:0 24px 60px rgba(20,30,60,.1), 0 2px 6px rgba(20,30,60,.04);
-			padding:20px;
-			text-align:left;
-			transition:transform .35s ease;
-		}
-		.glass:hover{transform:translateY(-4px)}
-		.glass-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-		.glass-head b{font:700 13px Manrope,sans-serif;color:var(--navy)}
-		.glass-head span{font-size:10px;color:var(--muted)}
-
-		.mini-row{
-			display:flex;align-items:center;gap:11px;
-			padding:10px 0;border-top:1px solid rgba(20,30,60,.06);
-		}
-		.mini-row:first-of-type{border-top:0}
-		.mini-avatar{
-			width:32px;height:32px;border-radius:10px;
-			display:grid;place-items:center;
-			font-size:10px;font-weight:700;flex:none;
-		}
-		.mini-avatar.a{background:#efeaff;color:#755fe0}
-		.mini-avatar.b{background:#fff0e8;color:#cf815d}
-		.mini-avatar.c{background:#e5f7f1;color:#3a9b79}
-		.mini-avatar.d{background:#fff0ed;color:#df7867}
-		.mini-info{flex:1;min-width:0}
-		.mini-info b{display:block;font-size:12px;color:var(--navy)}
-		.mini-info span{font-size:10px;color:var(--muted)}
-		.mini-badge{
-			font-size:9px;font-weight:700;padding:5px 9px;border-radius:999px;
-			background:#eaf7f1;color:#339573;
-		}
-		.mini-badge.late{background:#fff7e5;color:#c49432}
-		.mini-badge.absent{background:#fff0ed;color:#df7867}
-
-		/* Donut preview */
-		.donut-preview{display:flex;align-items:center;gap:18px}
-		.mini-donut{
-			width:104px;height:104px;border-radius:50%;flex:none;
-			background:conic-gradient(#4f63e8 0 72%, #8b6cf6 72% 86%, #f2c95c 86% 94%, #e9ebf2 94%);
-			position:relative;display:grid;place-items:center;
-		}
-		.mini-donut:before{content:'';position:absolute;inset:13px;background:#fff;border-radius:50%}
-		.mini-donut-text{position:relative;text-align:center}
-		.mini-donut-text strong{display:block;font:800 18px Manrope,sans-serif;color:var(--navy)}
-		.mini-donut-text span{font-size:8px;color:var(--muted)}
-		.mini-legend{display:grid;gap:9px;flex:1}
-		.mini-legend div{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--muted)}
-		.mini-legend i{width:7px;height:7px;border-radius:50%;background:#4f63e8}
-		.mini-legend div:nth-child(2) i{background:#8b6cf6}
-		.mini-legend div:nth-child(3) i{background:#f2c95c}
-		.mini-legend div:nth-child(4) i{background:#e9ebf2}
-		.mini-legend b{margin-left:auto;color:var(--navy);font-size:11px}
-
-		/* Footer */
-		.landing-footer{
-			position:relative;
-			background:linear-gradient(180deg,#0f1a2e 0%, #0b1424 100%);
-			color:#aab3c6;
-			padding:60px max(24px, calc((100% - 1180px)/2 + 24px)) 40px;
-			overflow:hidden;
-		}
-		.landing-footer::before{
-			content:'';position:absolute;inset:0;
-			background:radial-gradient(600px 300px at 50% -10%, rgba(79,99,232,.22), transparent 70%);
-			pointer-events:none;
-		}
-		.footer-inner{position:relative;z-index:1;max-width:1180px;margin:auto;text-align:center}
-		.footer-brand{
-			display:inline-flex;align-items:center;gap:10px;
-			font:800 20px Manrope,sans-serif;color:#fff;margin-bottom:14px;
-		}
-		.footer-brand-mark{
-			width:34px;height:34px;border-radius:10px;
-			background:linear-gradient(135deg,#4f63e8,#8b6cf6);
-			display:grid;place-items:center;font:800 16px Manrope,sans-serif;color:#fff;
-		}
-		.footer-inner p{font-size:12px;color:#7d879b;margin:0 0 22px}
-		.footer-links{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-bottom:26px}
-		.footer-links a{font-size:12px;color:#aab3c6;font-weight:600;transition:color .2s}
-		.footer-links a:hover{color:#fff}
-		.footer-copy{font-size:11px;color:#5f6b80;border-top:1px solid rgba(255,255,255,.07);padding-top:22px}
-
-		/* Landing responsive */
-		@media(max-width:900px){
-			.hero-visual{grid-template-columns:1fr;max-width:520px}
-			.hero-trust{gap:20px}
-		}
 		@media(max-width:650px){
-			.landing-header-inner{height:70px;padding:0 18px}
-			.landing-nav>a:not(.login-link){display:none}
-			.landing-nav{gap:0}
-			.landing-hero{padding:56px 20px 70px;min-height:auto}
-			.hero-copy h1{font-size:40px;letter-spacing:-1.8px}
-			.hero-copy>p{font-size:14px}
-			.hero-actions{flex-direction:column;width:100%}
-			.hero-button,.hero-secondary{width:100%;justify-content:center}
-			.hero-trust{gap:14px;margin-top:40px}
-			.hero-trust .t-divider{display:none}
-			.hero-visual{margin-top:44px}
-			.landing-footer{padding:44px 20px 32px}
+			.landing-hero{background-attachment:scroll;background-position:center}
+			.hero-copy h1{font-size:40px;letter-spacing:-1.8px;margin-bottom:32px}
+			.hero-button{width:100%;max-width:320px}
 		}
 	</style>
 </head>
@@ -404,100 +218,17 @@ $students = [
 
 <!-- ===================== LANDING PAGE ===================== -->
 <div class="landing">
-	<header class="landing-header">
-		<div class="landing-header-inner">
-			<a href="#" class="landing-brand">
-				<span class="landing-brand-mark">S</span>
-				studentrack
-			</a>
-			<nav class="landing-nav">
-				<a href="#features">Features</a>
-				<a href="#about">About</a>
-				<a href="#contact">Contact</a>
-				<a class="login-link" href="loginpage/login.php">Sign in</a>
-			</nav>
-		</div>
-	</header>
-
 	<main id="home">
-		<section class="landing-hero" id="about">
+		<section class="landing-hero">
 			<div class="hero-copy">
-				<span class="hero-eyebrow"><span class="dot"></span> Capstone Project · 2025</span>
 				<h1>Every student.<br>Every detail.<br><span class="accent">One place.</span></h1>
-				<p>A modern school management platform for tracking attendance, classes, and student performance — built for administrators who care about the details.</p>
-				<div class="hero-actions">
-					<a class="hero-button" href="loginpage/login.php">
-						Enter to Sign in
-						<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-					</a>
-					<a class="hero-secondary" href="#features">Explore the platform</a>
-				</div>
-			</div>
-
-			<div class="hero-trust">
-				<div class="t-item"><b>1,284</b> students tracked</div>
-				<span class="t-divider"></span>
-				<div class="t-item"><b>91.6%</b> attendance rate</div>
-				<span class="t-divider"></span>
-				<div class="t-item"><b>24/7</b> real-time access</div>
-			</div>
-
-			<div class="hero-visual" id="features">
-				<div class="glass">
-					<div class="glass-head"><b>Today's attendance</b><span>Live</span></div>
-					<div class="mini-row">
-						<span class="mini-avatar a">OR</span>
-						<div class="mini-info"><b>Olivia Rhye</b><span>Grade 10 · A · 7:54 AM</span></div>
-						<span class="mini-badge">Present</span>
-					</div>
-					<div class="mini-row">
-						<span class="mini-avatar b">PB</span>
-						<div class="mini-info"><b>Phoenix Baker</b><span>Grade 9 · B · 7:58 AM</span></div>
-						<span class="mini-badge">Present</span>
-					</div>
-					<div class="mini-row">
-						<span class="mini-avatar c">LS</span>
-						<div class="mini-info"><b>Lana Steiner</b><span>Grade 11 · A · 8:17 AM</span></div>
-						<span class="mini-badge late">Late</span>
-					</div>
-					<div class="mini-row">
-						<span class="mini-avatar d">DW</span>
-						<div class="mini-info"><b>Demi Wilkinson</b><span>Grade 10 · C · —</span></div>
-						<span class="mini-badge absent">Absent</span>
-					</div>
-				</div>
-
-				<div class="glass">
-					<div class="glass-head"><b>Attendance overview</b><span>Today</span></div>
-					<div class="donut-preview">
-						<div class="mini-donut">
-							<div class="mini-donut-text"><strong>91.6%</strong><span>Present</span></div>
-						</div>
-						<div class="mini-legend">
-							<div><i></i>Present<b>1,176</b></div>
-							<div><i></i>Late<b>66</b></div>
-							<div><i></i>Absent<b>42</b></div>
-							<div><i></i>Excused<b>14</b></div>
-						</div>
-					</div>
-				</div>
+				<a class="hero-button" href="loginpage/login.php">
+					Enter to Sign in
+					<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+				</a>
 			</div>
 		</section>
 	</main>
-
-	<footer class="landing-footer" id="contact">
-		<div class="footer-inner">
-			<div class="footer-brand"><span class="footer-brand-mark">S</span> studentrack</div>
-			<p>Every student. Every detail. One place.</p>
-			<div class="footer-links">
-				<a href="#features">Features</a>
-				<a href="#about">About</a>
-				<a href="#contact">Contact</a>
-				<a href="loginpage/login.php">Sign in</a>
-			</div>
-			<div class="footer-copy">© 2025 Studentrack · Capstone Project. All rights reserved.</div>
-		</div>
-	</footer>
 </div>
 
 <!-- ===================== DASHBOARD (hidden on landing) ===================== -->
