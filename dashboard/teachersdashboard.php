@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../controller/conn.php';
 // ============================================================
 //  Teacher Dashboard — dashboard/teachersdashboard.php
 //  College students only — compact Excel/CSV grade upload
@@ -8,25 +9,6 @@ ob_start();
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
-}
-
-// ---- DB ----
-$DB_HOST = 'localhost';
-$DB_NAME = 'studentrack';
-$DB_USER = 'root';
-$DB_PASS = '';
-
-try {
-    $pdo = new PDO(
-        "mysql:host={$DB_HOST};dbname={$DB_NAME};charset=utf8mb4",
-        $DB_USER, $DB_PASS,
-        [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        ]
-    );
-} catch (PDOException $e) {
-    die('Database connection failed: ' . htmlspecialchars($e->getMessage()));
 }
 
 // ---- Resolve login target ----
