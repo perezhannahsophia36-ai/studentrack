@@ -1,85 +1,104 @@
 <?php
 // ============================================================
 //  Studentrack Login — self-contained (DB + logic + UI)
+//  loginpage/login.php
+//  Password-only login for BOTH admin and instructors.
 // ============================================================
 
-// ---- Session ----
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// ---- Database connection ----
-$DB_HOST = 'localhost';
-$DB_NAME = 'studentrack';
-$DB_USER = 'root';
-$DB_PASS = '';   // XAMPP default: empty
+// ---- Resolve dashboard targets ----
+$adminDashRel   = '../dashboard/admindashboard.php';
+$teacherDashRel = '../dashboard/teachersdashboard.php';
 
-try {
-    $pdo = new PDO(
-        "mysql:host={$DB_HOST};dbname={$DB_NAME};charset=utf8mb4",
-        $DB_USER, $DB_PASS,
-        [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        ]
-    );
-} catch (PDOException $e) {
-    die('Database connection failed: ' . htmlspecialchars($e->getMessage()));
+$adminDashUrl   = file_exists(__DIR__ . '/' . $adminDashRel)   ? $adminDashRel   : null;
+$teacherDashUrl = file_exists(__DIR__ . '/' . $teacherDashRel) ? $teacherDashRel : null;
+
+// ---- Redirect if already logged in ----
+if (!empty($_SESSION['user'])) {
+    $role = $_SESSION['user']['role'] ?? '';
+    if ($role === 'admin' && $adminDashUrl)   { header('Location: ' . $adminDashUrl);   exit; }
+    if ($role === 'teacher' && $teacherDashUrl){ header('Location: ' . $teacherDashUrl); exit; }
 }
 
-// ---- Auto-seed admin if missing ----
-$adminEmail = 'stiiadmin@chiong';
-$stmt = $pdo->prepare("SELECT id FROM users WHERE email = ?");
+// One source of truth — must match dashboard/admindashboard.php
+$adminEmail    = 'academicdean@stii';
+$adminPassword = 'academicdean@stii';
+$adminName     = 'Mrs. Chiong';
+
+// ---- Ensure the canonical admin row exists AND has the right hash ----
+$stmt = $pdo->prepare("SELECT id, password FROM users WHERE email = ? AND role = 'admin'");
 $stmt->execute([$adminEmail]);
-if (!$stmt->fetch()) {
+$adminRow = $stmt->fetch();
+
+if (!$adminRow) {
     $pdo->prepare("INSERT INTO users (name,email,password,role,status) VALUES (?,?,?,?,?)")
-        ->execute([
-            'Administrator',
-            $adminEmail,
-            password_hash('stiiadmin@chiong', PASSWORD_DEFAULT),
-            'admin',
-            'approved',
-        ]);
+        ->execute([$adminName, $adminEmail, password_hash($adminPassword, PASSWORD_DEFAULT), 'admin', 'approved']);
+} elseif (!password_verify($adminPassword, $adminRow['password'])) {
+    $pdo->prepare("UPDATE users SET password = ?, name = ? WHERE id = ?")
+        ->execute([password_hash($adminPassword, PASSWORD_DEFAULT), $adminName, $adminRow['id']]);
 }
 
 // ---- Login logic ----
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email    = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    // 🔑 ADMIN-ONLY SHORTCUT
-    if ($password === 'stiiadmin@chiong') {
+    // 🔑 ADMIN SHORTCUT
+    if ($password === $adminPassword) {
+        $adminRow = $pdo->prepare("SELECT id, name FROM users WHERE email = ? AND role = 'admin' LIMIT 1");
+        $adminRow->execute([$adminEmail]);
+        $admin = $adminRow->fetch() ?: ['id' => 0, 'name' => $adminName];
+
         $_SESSION['user'] = [
-            'id'   => 0,
-            'name' => 'Administrator',
-            'role' => 'admin',
+            'id'     => (int) $admin['id'],
+            'name'   => $admin['name'],
+            'role'   => 'admin',
+            'status' => 'approved',
         ];
-        header('Location: ../dashboard/admindashboard.php');
-        exit;
-    }
-
-    // Normal login (teachers)
-    if ($email === '' || $password === '') {
-        $error = 'Please enter your email and password.';
+        if ($adminDashUrl) {
+            header('Location: ' . $adminDashUrl);
+            exit;
+        }
+        $error = 'Admin dashboard file not found at ' . htmlspecialchars($adminDashRel);
+    } elseif ($password === '') {
+        $error = 'Please enter your password.';
     } else {
-        $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
-        $stmt->execute([$email]);
-        $user = $stmt->fetch();
+        // Password-only match: walk the teacher rows.
+        // We only consider *approved* teachers so pending accounts can't sneak in.
+        $stmt = $pdo->query("
+            SELECT id, name, department, status, password
+            FROM users
+            WHERE role = 'teacher' AND status = 'approved'
+        ");
+        $user = null;
+        foreach ($stmt as $row) {
+            if (password_verify($password, $row['password'])) {
+                $user = $row;
+                break;
+            }
+        }
 
-        if (!$user || !password_verify($password, $user['password'])) {
-            $error = 'Invalid email or password.';
-        } elseif ($user['role'] === 'admin') {
-            $_SESSION['user'] = ['id'=>$user['id'],'name'=>$user['name'],'role'=>'admin'];
-            header('Location: ../dashboard/admindashboard.php');
-            exit;
-        } elseif ($user['status'] === 'approved') {
-            $_SESSION['user'] = ['id'=>$user['id'],'name'=>$user['name'],'role'=>'teacher'];
-            header('Location: ../dashboard/admindashboard.php');
-            exit;
+        if (!$user) {
+            $error = 'Invalid password, or your account is still pending approval.';
+        } elseif ($user['role'] ?? 'teacher' === 'teacher') {
+            $_SESSION['user'] = [
+                'id'         => (int) $user['id'],
+                'name'       => $user['name'],
+                'department' => $user['department'] ?? null,
+                'role'       => 'teacher',
+                'status'     => $user['status'],
+            ];
+            if ($teacherDashUrl) {
+                header('Location: ' . $teacherDashUrl);
+                exit;
+            }
+            $error = 'Teacher dashboard file not found at ' . htmlspecialchars($teacherDashRel);
         } else {
-            $error = 'Your account is pending admin approval.';
+            $error = 'Unknown account role.';
         }
     }
 }
@@ -148,17 +167,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form action="" method="post">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="text" placeholder="you@example.com">
-
             <label for="password">Password</label>
-            <input id="password" name="password" type="password" placeholder="Enter your password" required>
+            <input id="password" name="password" type="password"
+                   placeholder="Enter your password" required autofocus>
 
             <button type="submit">Sign in</button>
         </form>
 
         <div class="divider">or</div>
-        <a href="../register.php"><button type="button" class="register-btn">Create an account</button></a>
+        <a href="signup.php">
+            <button type="button" class="register-btn">Create an account</button>
+        </a>
     </main>
 </body>
 </html>
